@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kartik Jalonha — Developer Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="spotlight" aria-hidden="true"></div>
+
+  <!-- Top Utility Bar (shown only locally in Edit Mode) -->
+  <div class="topbar edit-only">
+    <div class="container topbar-inner">
+      <span class="topbar-note mono">OWNER WORKSPACE // KARTIK JALONHA</span>
+      <div class="topbar-actions">
+        <button id="modeToggleBtn" class="btn btn-subtle" type="button" title="Preview how the public site looks">
+          <span id="modeLabel">Preview Public Site</span>
+        </button>
+        <button id="openPushBtn" class="btn btn-accent" type="button">+ Add Project / Log</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formal Two-Column Editorial Layout -->
+  <div class="container layout-shell">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <h1 id="profileName" class="site-name">Kartik Jalonha</h1>
+        <p id="profileRole" class="site-role">BCA Undergraduate · Core Foundations</p>
+        <p id="profileTagline" class="site-tagline">
+          Developing strong fundamentals in Python, SQL, Git, and Linux through structured practice and projects.
+        </p>
+
+        <nav class="side-nav" aria-label="Section navigation">
+          <a href="#about"><span class="nav-line"></span><span>About</span></a>
+          <a href="#foundations"><span class="nav-line"></span><span>Core Foundations</span></a>
+          <a href="#projects"><span class="nav-line"></span><span>Projects</span></a>
+          <a href="#log"><span class="nav-line"></span><span>Learning Log</span></a>
+        </nav>
+
+        <div class="progress-summary edit-only">
+          <div class="progress-meta">
+            <span>Foundations Progress</span>
+            <span id="foundationPct" class="mono">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="foundationBar" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <p id="foundationSub" class="muted small">0 of 22 topics completed</p>
+          <p id="syncStatusText" class="muted small mono"></p>
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div id="socialLinks" class="social-icons" aria-label="Social links"></div>
+        <button id="editProfileBtn" class="link-btn edit-only" type="button">Edit profile &amp; links</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <!-- 01. About -->
+      <section id="about" class="section">
+        <h2 class="section-label">About</h2>
+        <div id="aboutParagraphs" class="about-copy"></div>
+      </section>
+
+      <!-- 02. Core Foundations -->
+      <section id="foundations" class="section">
+      <div class="section-head">
+        <h2 class="section-label">Core Foundations</h2>
+        <div class="section-controls">
+          <nav class="skill-jumps" aria-label="Jump to foundation skill">
+            <a href="#skill-python" class="jump-pill jump-python">Python</a>
+            <a href="#skill-sql" class="jump-pill jump-sql">SQL</a>
+            <a href="#skill-git" class="jump-pill jump-git">Git</a>
+            <a href="#skill-linux" class="jump-pill jump-linux">Linux</a>
+          </nav>
+        </div>
+      </div>
+
+        <div id="foundationGrid" class="foundation-list"></div>
+
+        <div class="open-next">
+          <span class="mono next-tag">NEXT STEP</span>
+          <p class="muted">
+            Once these four core areas are solid, future specialization work will be added here based on hands-on project experience.
+          </p>
+        </div>
+      </section>
+
+      <!-- 03. Projects -->
+      <section id="projects" class="section">
+        <div class="section-head">
+          <h2 class="section-label">Projects</h2>
+          <div class="section-controls">
+            <div id="projectFilters" class="filter-bar" role="tablist" aria-label="Filter projects"></div>
+            <button id="addProjectQuickBtn" class="link-btn edit-only" type="button">+ Add project</button>
+          </div>
+        </div>
+
+        <div id="projectsGrid" class="projects-list"></div>
+      </section>
+
+      <!-- 04. Learning Log -->
+      <section id="log" class="section">
+        <div class="section-head">
+          <h2 class="section-label">Learning Log</h2>
+          <button id="addLogQuickBtn" class="link-btn edit-only" type="button">+ Add entry</button>
+        </div>
+
+        <ul id="activityList" class="log-list"></ul>
+      </section>
+
+      <!-- Formal Footer & Backup Controls -->
+      <footer class="footer">
+        <p class="muted small">
+          Kartik Jalonha &middot; Built with clean HTML, CSS, and JavaScript.
+        </p>
+        <div class="footer-actions edit-only">
+          <button id="exportJsonBtn" class="btn btn-subtle" type="button">Export JSON</button>
+          <label class="btn btn-subtle file-btn">
+            Import JSON
+            <input id="importJsonInput" type="file" accept=".json,application/json" hidden />
+          </label>
+          <button id="resetDataBtn" class="btn btn-subtle danger-text" type="button">Reset</button>
+        </div>
+        <button id="exitPreviewBtn" class="btn btn-subtle local-preview-only" type="button" hidden>Back to Edit Mode</button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Add Project / Log Modal -->
+  <div id="pushModal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pushModalTitle">
+      <div class="modal-head">
+        <h3 id="pushModalTitle">Update Portfolio</h3>
+        <button id="closePushModal" class="icon-btn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button id="tabProject" class="tab-btn active" type="button">Add Project</button>
+        <button id="tabLog" class="tab-btn" type="button">Add Log Entry</button>
+      </div>
+
+      <form id="projectForm" class="modal-form">
+        <label>
+          Project Title
+          <input id="projTitle" type="text" required placeholder="e.g., Python CLI Expense Tracker" />
+        </label>
+        <div class="form-row">
+          <label>
+            Category
+            <select id="projCategory">
+              <option value="Python">Python</option>
+              <option value="SQL">SQL</option>
+              <option value="Git">Git</option>
+              <option value="Linux">Linux</option>
+            </select>
+          </label>
+          <label>
+            Status
+            <select id="projStatus">
+              <option value="Completed">Completed</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Planned">Planned</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          Summary
+          <textarea id="projDesc" rows="3" required placeholder="Describe what the project does and what problem it solves."></textarea>
+        </label>
+        <label>
+          Technologies (comma separated)
+          <input id="projTags" type="text" placeholder="Python, SQLite, Git" />
+        </label>
+        <div class="form-row">
+          <label>
+            GitHub Repository URL
+            <input id="projRepo" type="url" placeholder="https://github.com/username/repo" />
+          </label>
+          <label>
+            Live URL (optional)
+            <input id="projDemo" type="url" placeholder="https://..." />
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-accent">Save Project</button>
+        </div>
+      </form>
+
+      <form id="logForm" class="modal-form" hidden>
+        <label>
+          Milestone or Update
+          <input id="logMessage" type="text" required placeholder="e.g., Completed relational JOIN exercises in SQLite" />
+        </label>
+        <label>
+          Topic Area
+          <select id="logTopic">
+            <option value="Python">Python</option>
+            <option value="SQL">SQL</option>
+            <option value="Git">Git</option>
+            <option value="Linux">Linux</option>
+            <option value="Foundations">Foundations</option>
+          </select>
+        </label>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-accent">Save Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div id="profileModal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+      <div class="modal-head">
+        <h3 id="profileModalTitle">Edit Profile &amp; Links</h3>
+        <button id="closeProfileModal" class="icon-btn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="profileForm" class="modal-form">
+        <label>
+          Full Name
+          <input id="profName" type="text" required />
+        </label>
+        <label>
+          Headline / Role
+          <input id="profRole" type="text" required />
+        </label>
+        <label>
+          Short Tagline
+          <input id="profTagline" type="text" required />
+        </label>
+        <label>
+          About (separate paragraphs with a blank line)
+          <textarea id="profAbout" rows="4" required></textarea>
+        </label>
+        <div class="form-row">
+          <label>
+            GitHub URL
+            <input id="profGithub" type="url" placeholder="https://github.com/..." />
+          </label>
+          <label>
+            LinkedIn URL
+            <input id="profLinkedin" type="url" placeholder="https://linkedin.com/in/..." />
+          </label>
+        </div>
+        <div class="form-row">
+          <label>
+            X (Twitter) URL
+            <input id="profTwitter" type="url" placeholder="https://x.com/..." />
+          </label>
+          <label>
+            Instagram URL
+            <input id="profInstagram" type="url" placeholder="https://instagram.com/..." />
+          </label>
+        </div>
+        <label>
+          Email (optional)
+          <input id="profEmail" type="email" placeholder="you@example.com" />
+        </label>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-accent">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Email Contact Modal -->
+  <div id="emailModal" class="modal-backdrop" hidden>
+    <div class="modal email-modal" role="dialog" aria-modal="true" aria-labelledby="emailModalTitle">
+      <div class="modal-head">
+        <h3 id="emailModalTitle">Contact via Email</h3>
+        <button id="closeEmailModal" class="icon-btn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <p class="muted small" style="margin: 0 0 0.85rem;">
+        Copy my email address or open your mail app directly:
+      </p>
+      <div class="email-box">
+        <span id="emailDisplayText" class="mono">kartikjalonha@gmail.com</span>
+      </div>
+      <div class="modal-footer" style="gap: 0.6rem; margin-top: 1rem; flex-wrap: wrap;">
+        <button id="copyEmailBtn" class="btn btn-subtle" type="button">Copy Email</button>
+        <a id="gmailActionLink" class="btn btn-subtle" href="https://mail.google.com/mail/?view=cm&to=kartikjalonha@gmail.com" target="_blank" rel="noopener">Compose in Gmail &nearr;</a>
+        <a id="mailtoActionLink" class="btn btn-accent" href="mailto:kartikjalonha@gmail.com">Mail App &nearr;</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
